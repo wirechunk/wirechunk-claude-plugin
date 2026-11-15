@@ -1,0 +1,14 @@
+{
+  "name": "wirechunk",
+  "owner": {
+    "name": "Wirechunk",
+    "url": "https://wirechunk.com"
+  },
+  "description": "The Wirechunk plugin for building and updating websites on Wirechunk.",
+  "plugins": [
+    {
+      "name": "wirechunk",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "wirechunk",
+  "displayName": "Wirechunk",
+  "version": "0.1.0",
+  "description": "Build AI agent-ready websites",
+  "author": {
+    "name": "Wirechunk",
+    "url": "https://wirechunk.com"
+  },
+  "homepage": "https://wirechunk.com",
+  "repository": "https://github.com/wirechunk/wirechunk-claude-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["websites", "site builder", "website builder", "AEO websites", "SEO websites", "wirechunk"],
+  "icon": "./assets/wirechunk-icon.svg",
+  "documentationUrl": "https://wirechunk.com/docs/agents/connecting",
+  "supportUrl": "https://wirechunk.com/contact",
+  "privacyPolicyUrl": "https://wirechunk.com/privacy",
+  "termsOfServiceUrl": "https://wirechunk.com/terms"
+}
