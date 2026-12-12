@@ -1,0 +1,2408 @@
+SiteSettings:
+  type: object
+  properties:
+    siteId:
+      type: string
+      readOnly: true
+    alternateNames:
+      type: array
+      items:
+        type: string
+        maxLength: 200
+    authors:
+      type: array
+      items:
+        type: object
+        properties:
+          "@id":
+            type: string
+          "@type":
+            anyOf:
+              - type: string
+              - type: array
+                items:
+                  type: string
+        additionalProperties:
+          $ref: "#/$defs/JsonValue"
+    baseLocale:
+      $ref: "#/$defs/Locale"
+    blogAutomationInstructions:
+      type: string
+      maxLength: 30000
+    blogAutomationPostCollection:
+      type: string
+    bodyEndCode:
+      type: string
+      description: HTML at the end of body.
+    bodyStartCode:
+      type: string
+      description: HTML at the start of body.
+    businessOverview:
+      type: string
+      description: Describe the business, including its services, customers, service areas, and expertise. The Blog Automation add-on requires a published overview and uses it as the source for business claims in generated articles. The Site Assistant add-on uses it with siteAssistantKnowledge and an automatic summary of published pages to answer visitors’ questions. Publish Settings changes to apply them to future articles and new Site Assistant conversations.
+      maxLength: 30000
+    copyright:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          description: When true, the footer shows a copyright line.
+        text:
+          type: string
+          description: If omitted, uses the site name. The footer prefixes this with Copyright © and the current year; do not include a year or copyright mark.
+          maxLength: 200
+      required:
+        - enabled
+    customResponses:
+      type: array
+      description: Custom files served on the site.
+      items:
+        type: object
+        properties:
+          path:
+            type: string
+            description: The exact site-relative path served by this custom response, including a leading slash.
+          assetId:
+            type: string
+            description: The ID of the uploaded site asset to serve.
+          contentType:
+            type: string
+            description: Optional Content-Type header override (any valid RFC 9110 media type). Defaults to the asset’s detected MIME type.
+          contentDisposition:
+            type: object
+            description: Optional Content-Disposition header (Inline or Attachment, with an optional custom file name).
+            properties:
+              type:
+                type: string
+                enum:
+                  - Inline
+                  - Attachment
+              fileName:
+                type: string
+                maxLength: 200
+            required:
+              - type
+        required:
+          - path
+          - assetId
+    favicon:
+      anyOf:
+        - oneOf:
+            - type: object
+              properties:
+                kind:
+                  type: string
+                  const: Asset
+                assetId:
+                  type: string
+              required:
+                - kind
+                - assetId
+            - type: object
+              properties:
+                kind:
+                  type: string
+                  const: Url
+                url:
+                  type: string
+                  format: uri
+              required:
+                - kind
+                - url
+        - type: object
+          properties: {}
+    footer:
+      type: object
+      propertyNames:
+        $ref: "#/$defs/Locale"
+      additionalProperties:
+        type: object
+        properties:
+          information:
+            type: string
+          columns:
+            type: array
+            maxItems: 3
+            items:
+              type: object
+              properties:
+                links:
+                  type: array
+                  maxItems: 7
+                  items:
+                    type: object
+                    properties:
+                      label:
+                        type: string
+                        maxLength: 32
+                      target:
+                        oneOf:
+                          - type: object
+                            properties:
+                              kind:
+                                type: string
+                                const: Page
+                              pageId:
+                                type: string
+                            required:
+                              - kind
+                              - pageId
+                          - type: object
+                            properties:
+                              kind:
+                                type: string
+                                const: Url
+                              url:
+                                type: string
+                            required:
+                              - kind
+                              - url
+                    required:
+                      - label
+                      - target
+              required:
+                - links
+          links:
+            type: array
+            maxItems: 10
+            items:
+              type: object
+              properties:
+                label:
+                  type: string
+                  maxLength: 32
+                target:
+                  oneOf:
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: Page
+                        pageId:
+                          type: string
+                      required:
+                        - kind
+                        - pageId
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: Url
+                        url:
+                          type: string
+                      required:
+                        - kind
+                        - url
+              required:
+                - label
+                - target
+        required:
+          - information
+          - columns
+          - links
+    footerStyle:
+      type: object
+      properties:
+        container:
+          type: object
+          properties:
+            color:
+              type: string
+            backgroundColor:
+              type: string
+    headStartCode:
+      type: string
+      description: HTML at the start of head.
+    header:
+      type: object
+      propertyNames:
+        $ref: "#/$defs/Locale"
+      additionalProperties:
+        type: object
+        properties:
+          navigation:
+            type: array
+            maxItems: 7
+            items:
+              anyOf:
+                - type: object
+                  properties:
+                    label:
+                      type: string
+                      maxLength: 32
+                    target:
+                      oneOf:
+                        - type: object
+                          properties:
+                            kind:
+                              type: string
+                              const: Page
+                            pageId:
+                              type: string
+                          required:
+                            - kind
+                            - pageId
+                        - type: object
+                          properties:
+                            kind:
+                              type: string
+                              const: Url
+                            url:
+                              type: string
+                          required:
+                            - kind
+                            - url
+                  required:
+                    - label
+                    - target
+                - type: object
+                  description: A dropdown with a label and child links. The trigger has no link destination.
+                  properties:
+                    label:
+                      type: string
+                      maxLength: 32
+                    links:
+                      type: array
+                      maxItems: 18
+                      items:
+                        type: object
+                        properties:
+                          label:
+                            type: string
+                            maxLength: 32
+                          target:
+                            oneOf:
+                              - type: object
+                                properties:
+                                  kind:
+                                    type: string
+                                    const: Page
+                                  pageId:
+                                    type: string
+                                required:
+                                  - kind
+                                  - pageId
+                              - type: object
+                                properties:
+                                  kind:
+                                    type: string
+                                    const: Url
+                                  url:
+                                    type: string
+                                required:
+                                  - kind
+                                  - url
+                        required:
+                          - label
+                          - target
+                  required:
+                    - label
+                    - links
+          cta:
+            type: object
+            properties:
+              label:
+                type: string
+                maxLength: 32
+              target:
+                oneOf:
+                  - type: object
+                    properties:
+                      kind:
+                        type: string
+                        const: Page
+                      pageId:
+                        type: string
+                    required:
+                      - kind
+                      - pageId
+                  - type: object
+                    properties:
+                      kind:
+                        type: string
+                        const: Url
+                      url:
+                        type: string
+                    required:
+                      - kind
+                      - url
+            required:
+              - label
+              - target
+        required:
+          - navigation
+    headerLogoSize:
+      type: string
+      enum:
+        - Small
+        - Medium
+        - Large
+        - XLarge
+    headerStyle:
+      type: object
+      properties:
+        container:
+          type: object
+          properties:
+            color:
+              type: string
+            backgroundColor:
+              type: string
+        ctaButton:
+          type: object
+          properties:
+            color:
+              type: string
+            backgroundColor:
+              type: string
+    indexNowKey:
+      type: string
+    locales:
+      type: array
+      items:
+        type: object
+        properties:
+          locale:
+            type: string
+            description: Canonical BCP 47 language tag, such as en, es, or pt-BR.
+            minLength: 2
+            maxLength: 35
+          slug:
+            type: string
+            pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        required:
+          - locale
+          - slug
+    logo:
+      anyOf:
+        - oneOf:
+            - type: object
+              properties:
+                kind:
+                  type: string
+                  const: Asset
+                assetId:
+                  type: string
+              required:
+                - kind
+                - assetId
+            - type: object
+              properties:
+                kind:
+                  type: string
+                  const: Url
+                url:
+                  type: string
+                  format: uri
+              required:
+                - kind
+                - url
+        - type: object
+          properties: {}
+    name:
+      type: string
+      maxLength: 200
+    neutralColorPreset:
+      type: string
+      enum:
+        - Gray
+        - GreenGray
+        - BlueGray
+        - GoldGray
+    organization:
+      type: object
+      properties:
+        "@id":
+          type: string
+        "@type":
+          anyOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+      additionalProperties:
+        $ref: "#/$defs/JsonValue"
+    postCollections:
+      type: array
+      items:
+        type: string
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    primaryColorPalette:
+      type: object
+      properties:
+        base:
+          type: string
+          description: Six-digit HEX color.
+          pattern: ^#[0-9a-fA-F]{6}$
+        steps:
+          type: array
+          minItems: 12
+          maxItems: 12
+          items:
+            type: string
+            description: Six-digit HEX color.
+            pattern: ^#[0-9a-fA-F]{6}$
+        contrast:
+          type: string
+          description: Six-digit HEX color.
+          pattern: ^#[0-9a-fA-F]{6}$
+      required:
+        - base
+        - steps
+        - contrast
+    publishedOnlyBodyEndCode:
+      type: string
+      description: HTML rendered at the end of body on the published site only.
+    publishedOnlyBodyStartCode:
+      type: string
+      description: HTML rendered at the start of body on the published site only.
+    publishedOnlyHeadStartCode:
+      type: string
+      description: HTML rendered at the start of head on the published site only.
+    redirects:
+      type: array
+      description: Redirects on the site.
+      items:
+        type: object
+        properties:
+          from:
+            type: string
+            description: The exact site-relative path that redirects, including a leading slash.
+          to:
+            type: string
+            description: A root-relative path or a full URL. The visitor’s query string is kept unless this target has its own.
+          status:
+            type: number
+            description: 301 for a permanent move; 302 for a temporary one.
+            enum:
+              - 301
+              - 302
+        required:
+          - from
+          - to
+          - status
+    secondaryColorPalette:
+      type: object
+      properties:
+        base:
+          type: string
+          description: Six-digit HEX color.
+          pattern: ^#[0-9a-fA-F]{6}$
+        steps:
+          type: array
+          minItems: 12
+          maxItems: 12
+          items:
+            type: string
+            description: Six-digit HEX color.
+            pattern: ^#[0-9a-fA-F]{6}$
+        contrast:
+          type: string
+          description: Six-digit HEX color.
+          pattern: ^#[0-9a-fA-F]{6}$
+      required:
+        - base
+        - steps
+        - contrast
+    siteAssistantFormId:
+      type: string
+    siteAssistantKnowledge:
+      type: string
+      maxLength: 30000
+    siteAssistantQuickActions:
+      type: array
+      maxItems: 3
+      items:
+        oneOf:
+          - type: object
+            properties:
+              kind:
+                type: string
+                const: Prompt
+              message:
+                type: string
+                maxLength: 100
+            required:
+              - kind
+              - message
+          - type: object
+            properties:
+              kind:
+                type: string
+                const: Link
+              label:
+                type: string
+                maxLength: 80
+              url:
+                type: string
+                format: uri
+            required:
+              - kind
+              - label
+              - url
+    socialLinks:
+      type: array
+      items:
+        type: object
+        properties:
+          platform:
+            type: string
+            enum:
+              - facebook
+              - instagram
+              - x
+              - linkedin
+              - youtube
+              - tiktok
+              - pinterest
+              - github
+              - threads
+              - bluesky
+              - other
+          url:
+            type: string
+            format: uri
+        required:
+          - platform
+          - url
+    versionId:
+      type: string
+      description: Immutable ID of this version.
+      readOnly: true
+    createdAt:
+      type: string
+      description: When this version was saved.
+      readOnly: true
+    isPublished:
+      type: boolean
+      description: Whether this version is currently published.
+      readOnly: true
+  required:
+    - name
+    - alternateNames
+    - baseLocale
+    - locales
+    - logo
+    - headerLogoSize
+    - favicon
+    - header
+    - footer
+    - copyright
+    - headStartCode
+    - bodyStartCode
+    - bodyEndCode
+    - publishedOnlyHeadStartCode
+    - publishedOnlyBodyStartCode
+    - publishedOnlyBodyEndCode
+    - authors
+    - postCollections
+    - socialLinks
+    - redirects
+    - customResponses
+    - siteId
+    - versionId
+    - createdAt
+    - isPublished
+  $defs:
+    Locale:
+      type: string
+      description: A locale from SiteSettings locales.
+    JsonValue:
+      anyOf:
+        - type: string
+        - type: number
+        - type: boolean
+        - type: "null"
+        - type: array
+          items:
+            $ref: "#/$defs/JsonValue"
+        - type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            $ref: "#/$defs/JsonValue"
+
+Page:
+  type: object
+  properties:
+    pageId:
+      type: string
+      readOnly: true
+    kind:
+      type: string
+      enum:
+        - Page
+        - Post
+    additionalObjects:
+      type: array
+      description: Schema.org JSON-LD objects in this page’s language. Use @type, native property names, and optional @id references. The page supplies @context.
+      items:
+        type: object
+        properties:
+          "@id":
+            type: string
+          "@type":
+            anyOf:
+              - type: string
+              - type: array
+                items:
+                  type: string
+        additionalProperties:
+          $ref: "#/$defs/JsonValue"
+    archived:
+      type: boolean
+    body:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            description: Sets the container element’s `id` attribute. Must be unique within the page.
+          class:
+            type: string
+            description: Added to the container element’s class attribute.
+          columns:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: string
+                  description: Sets the container element’s `id` attribute. Must be unique within the page.
+                class:
+                  type: string
+                  description: Added to the container element’s class attribute.
+                items:
+                  type: array
+                  items:
+                    oneOf:
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: Markdown
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          markdown:
+                            type: string
+                        required:
+                          - kind
+                          - markdown
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: HTML
+                          html:
+                            type: string
+                            description: Arbitrary HTML rendered verbatim in the page body.
+                          markdown:
+                            type: string
+                            description: Optional content for the Markdown version of the page.
+                        required:
+                          - kind
+                          - html
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: Image
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          source:
+                            oneOf:
+                              - type: object
+                                properties:
+                                  kind:
+                                    type: string
+                                    const: Asset
+                                  assetId:
+                                    type: string
+                                required:
+                                  - kind
+                                  - assetId
+                              - type: object
+                                properties:
+                                  kind:
+                                    type: string
+                                    const: Url
+                                  url:
+                                    type: string
+                                    format: uri
+                                required:
+                                  - kind
+                                  - url
+                          alt:
+                            type: string
+                          caption:
+                            type: string
+                        required:
+                          - kind
+                          - source
+                          - alt
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: Icon
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          icon:
+                            type: string
+                          size:
+                            type: number
+                            description: Width and height in pixels.
+                            enum:
+                              - 24
+                              - 32
+                              - 48
+                              - 64
+                              - 96
+                        required:
+                          - kind
+                          - icon
+                          - size
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: Form
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          formId:
+                            type: string
+                        required:
+                          - kind
+                          - formId
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: ReviewForm
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          googleReviewUrl:
+                            type: string
+                            description: URL for leaving a Google review. Use https://search.google.com/local/writereview?placeid=PLACE_ID, replacing PLACE_ID with the business’s Google Place ID.
+                            format: uri
+                          googleReviewMinimumStars:
+                            type: number
+                            description: Minimum stars to show the Google review link, inclusive.
+                            enum:
+                              - 1
+                              - 2
+                              - 3
+                              - 4
+                              - 5
+                        required:
+                          - kind
+                          - googleReviewUrl
+                          - googleReviewMinimumStars
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: PostList
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          collection:
+                            type: string
+                            description: A collection from SiteSettings postCollections.
+                        required:
+                          - kind
+                          - collection
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: Buttons
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          alignment:
+                            type: string
+                            enum:
+                              - Left
+                              - Center
+                              - Right
+                          buttons:
+                            type: array
+                            minItems: 1
+                            maxItems: 2
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: string
+                                  description: Sets the container element’s `id` attribute. Must be unique within the page.
+                                class:
+                                  type: string
+                                  description: Added to the container element’s class attribute.
+                                text:
+                                  type: string
+                                label:
+                                  type: string
+                                  description: Required when text is omitted. Used as the icon-only button’s accessible name and as its link text in Markdown.
+                                icon:
+                                  type: string
+                                iconPosition:
+                                  type: string
+                                  enum:
+                                    - Left
+                                    - Right
+                                target:
+                                  oneOf:
+                                    - type: object
+                                      properties:
+                                        kind:
+                                          type: string
+                                          const: Page
+                                        pageId:
+                                          type: string
+                                      required:
+                                        - kind
+                                        - pageId
+                                    - type: object
+                                      properties:
+                                        kind:
+                                          type: string
+                                          const: Url
+                                        url:
+                                          type: string
+                                      required:
+                                        - kind
+                                        - url
+                                newTab:
+                                  type: boolean
+                                variant:
+                                  type: string
+                                  enum:
+                                    - Primary
+                                    - Soft
+                                    - Ghost
+                                    - Custom
+                                size:
+                                  type: string
+                                  description: Button size. Defaults to Medium.
+                                  enum:
+                                    - Small
+                                    - Medium
+                                    - Large
+                              required:
+                                - target
+                                - newTab
+                                - variant
+                        required:
+                          - kind
+                          - alignment
+                          - buttons
+              required:
+                - items
+        required:
+          - columns
+    collection:
+      type: string
+      description: Required for posts and not allowed for pages. A collection from SiteSettings postCollections.
+    customCss:
+      type: string
+      description: Free-form CSS for the page, rendered in a style element at the end of head.
+    image:
+      description: Optional for posts and not allowed for pages.
+      oneOf:
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Asset
+            assetId:
+              type: string
+          required:
+            - kind
+            - assetId
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Url
+            url:
+              type: string
+              format: uri
+          required:
+            - kind
+            - url
+    locale:
+      description: The locale (language) of this page.
+      $ref: "#/$defs/Locale"
+    metaDescription:
+      type: string
+      maxLength: 200
+    metaImage:
+      oneOf:
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Asset
+            assetId:
+              type: string
+          required:
+            - kind
+            - assetId
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Url
+            url:
+              type: string
+              format: uri
+          required:
+            - kind
+            - url
+    metaTitle:
+      type: string
+      maxLength: 100
+    modifiedAt:
+      type: string
+      description: Overrides the last-modified date. Use YYYY-MM-DD or an ISO date/time with Z or a timezone offset. When omitted, uses the first publication of this exact page version.
+      x-date-or-time: true
+    noIndex:
+      type: boolean
+    pageObject:
+      type: object
+      propertyNames:
+        type: string
+      additionalProperties:
+        $ref: "#/$defs/JsonValue"
+    path:
+      type: string
+      description: Full site-relative path, including a leading slash. Non-base locales require their configured locale prefix.
+    publishedAt:
+      type: string
+      description: Required for posts and not allowed for pages.
+      format: date-time
+    summary:
+      type: string
+      description: Optional for posts and not allowed for pages.
+    title:
+      type: string
+      maxLength: 120
+    translationGroup:
+      type: string
+      description: Language variants of one page share this ID.
+    versionId:
+      type: string
+      description: Immutable ID of this version.
+      readOnly: true
+    createdAt:
+      type: string
+      description: When this version was saved.
+      readOnly: true
+    isPublished:
+      type: boolean
+      description: Whether this version is currently published.
+      readOnly: true
+  required:
+    - title
+    - path
+    - additionalObjects
+    - body
+    - metaTitle
+    - metaDescription
+    - noIndex
+    - archived
+    - locale
+    - translationGroup
+    - pageId
+    - versionId
+    - createdAt
+    - isPublished
+    - kind
+  $defs:
+    JsonValue:
+      anyOf:
+        - type: string
+        - type: number
+        - type: boolean
+        - type: "null"
+        - type: array
+          items:
+            $ref: "#/$defs/JsonValue"
+        - type: object
+          propertyNames:
+            type: string
+          additionalProperties:
+            $ref: "#/$defs/JsonValue"
+    Locale:
+      type: string
+      description: A locale from SiteSettings locales.
+
+Form:
+  type: object
+  description: |-
+    For form submission tracking, listen for the 'wirechunk:form-submitted' custom event on `window`.
+    Wirechunk dispatches it after a successful submission through the form or its WebMCP tool on a published page.
+    The event's `detail` contains:
+    - `formId`: the form's `formId`.
+    - `formName`: the form's `name`.
+    - `submissionId`: the saved form entry ID.
+    - `fields`: submitted values keyed by field name. These may contain personal information.
+    - `pageUrl`: the URL of the page where the submission took place.
+    - `locale`: the locale used for the submission.
+
+    Add a script like this to `publishedOnlyHeadStartCode` in the site settings:
+
+    ```
+    <script>
+    window.addEventListener('wirechunk:form-submitted', ({ detail }) => {
+      if (detail.formId !== 'YOUR_FORM_ID') return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submitted',
+        form_id: detail.formId,
+        submission_id: detail.submissionId
+      });
+    });
+    </script>
+    ```
+  properties:
+    formId:
+      type: string
+      readOnly: true
+    archived:
+      type: boolean
+    body:
+      type: array
+      description: An item’s condition shows the item only when it matches. Omit it to always show the item. Rules may reference only earlier fields outside repeating groups. Hidden fields are not submitted.
+      items:
+        oneOf:
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Markdown
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              markdown:
+                type: object
+                propertyNames:
+                  $ref: "#/$defs/Locale"
+                additionalProperties:
+                  type: string
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - type
+              - markdown
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Text
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              minLength:
+                type: integer
+              maxLength:
+                type: integer
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: TextArea
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              minLength:
+                type: integer
+              maxLength:
+                type: integer
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Email
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Tel
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Url
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Number
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              minimum:
+                type: number
+              maximum:
+                type: number
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Date
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Time
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Select
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              options:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    value:
+                      type: string
+                      pattern: ^[a-z][a-z0-9_]{0,63}$
+                    label:
+                      type: object
+                      propertyNames:
+                        $ref: "#/$defs/Locale"
+                      additionalProperties:
+                        type: string
+                  required:
+                    - value
+                    - label
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - options
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: RadioGroup
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              appearance:
+                type: string
+                description: Defaults to Cards.
+                enum:
+                  - Cards
+                  - Radios
+              showIndicators:
+                type: boolean
+                description: Cards only. Defaults to true.
+              options:
+                $ref: "#/$defs/GroupOptions"
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - options
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: CheckboxGroup
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              appearance:
+                type: string
+                description: Defaults to Cards.
+                enum:
+                  - Cards
+                  - Checkboxes
+              showIndicators:
+                type: boolean
+                description: Cards only. Defaults to true.
+              options:
+                $ref: "#/$defs/GroupOptions"
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - options
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: Checkbox
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              required:
+                type: boolean
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              localizations:
+                $ref: "#/$defs/FieldLocalizations"
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - name
+              - required
+              - type
+              - localizations
+          - type: object
+            properties:
+              type:
+                type: string
+                const: RepeatingGroupInput
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9_]{0,63}$
+              class:
+                type: string
+                description: Added to the container element’s class attribute.
+              minEntries:
+                type: integer
+                description: Minimum number of entries required. Defaults to zero.
+              maxEntries:
+                type: integer
+              fields:
+                type: array
+                items:
+                  oneOf:
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Text
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        minLength:
+                          type: integer
+                        maxLength:
+                          type: integer
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: TextArea
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        minLength:
+                          type: integer
+                        maxLength:
+                          type: integer
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Email
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Tel
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Url
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Number
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        minimum:
+                          type: number
+                        maximum:
+                          type: number
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Date
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Time
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Select
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        options:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              value:
+                                type: string
+                                pattern: ^[a-z][a-z0-9_]{0,63}$
+                              label:
+                                type: object
+                                propertyNames:
+                                  $ref: "#/$defs/Locale"
+                                additionalProperties:
+                                  type: string
+                            required:
+                              - value
+                              - label
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - options
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: RadioGroup
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        appearance:
+                          type: string
+                          description: Defaults to Cards.
+                          enum:
+                            - Cards
+                            - Radios
+                        showIndicators:
+                          type: boolean
+                          description: Cards only. Defaults to true.
+                        options:
+                          $ref: "#/$defs/GroupOptions"
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - options
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: CheckboxGroup
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        appearance:
+                          type: string
+                          description: Defaults to Cards.
+                          enum:
+                            - Cards
+                            - Checkboxes
+                        showIndicators:
+                          type: boolean
+                          description: Cards only. Defaults to true.
+                        options:
+                          $ref: "#/$defs/GroupOptions"
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - options
+                        - localizations
+                    - type: object
+                      properties:
+                        type:
+                          type: string
+                          const: Checkbox
+                        name:
+                          type: string
+                          pattern: ^[a-z][a-z0-9_]{0,63}$
+                        required:
+                          type: boolean
+                        class:
+                          type: string
+                          description: Added to the container element’s class attribute.
+                        localizations:
+                          $ref: "#/$defs/FieldLocalizations"
+                      required:
+                        - name
+                        - required
+                        - type
+                        - localizations
+              localizations:
+                type: object
+                propertyNames:
+                  $ref: "#/$defs/Locale"
+                additionalProperties:
+                  type: object
+                  properties:
+                    label:
+                      type: string
+                    help:
+                      type: string
+                    addLabel:
+                      type: string
+                    removeLabel:
+                      type: string
+                  required:
+                    - label
+              condition:
+                $ref: "#/$defs/FormCondition"
+            required:
+              - type
+              - name
+              - fields
+              - localizations
+    description:
+      type: string
+    localizations:
+      type: object
+      propertyNames:
+        $ref: "#/$defs/Locale"
+      additionalProperties:
+        type: object
+        properties:
+          title:
+            type: string
+            maxLength: 200
+          submitLabel:
+            type: string
+            maxLength: 100
+          confirmation:
+            type: string
+          errors:
+            type: object
+            properties:
+              required:
+                type: string
+              invalid:
+                type: string
+              tooShort:
+                type: string
+              tooLong:
+                type: string
+              range:
+                type: string
+            required:
+              - required
+              - invalid
+              - tooShort
+              - tooLong
+              - range
+        required:
+          - title
+          - submitLabel
+          - confirmation
+          - errors
+    name:
+      type: string
+      maxLength: 200
+    showTitle:
+      type: boolean
+    spamCheck:
+      type: boolean
+    toolName:
+      type: string
+      pattern: ^submit_[a-z0-9_]{1,56}$
+    versionId:
+      type: string
+      description: Immutable ID of this version.
+      readOnly: true
+    createdAt:
+      type: string
+      description: When this version was saved.
+      readOnly: true
+    isPublished:
+      type: boolean
+      description: Whether this version is currently published.
+      readOnly: true
+  required:
+    - body
+    - localizations
+    - name
+    - toolName
+    - description
+    - showTitle
+    - spamCheck
+    - archived
+    - formId
+    - versionId
+    - createdAt
+    - isPublished
+  $defs:
+    Locale:
+      type: string
+      description: A locale from SiteSettings locales.
+    FormCondition:
+      type: object
+      description: Comparisons are exact and case-sensitive. Choice comparisons use option values.
+      properties:
+        match:
+          type: string
+          enum:
+            - All
+            - Any
+        rules:
+          type: array
+          items:
+            oneOf:
+              - type: object
+                properties:
+                  fieldName:
+                    type: string
+                  operator:
+                    type: string
+                    enum:
+                      - Equals
+                      - NotEquals
+                  value:
+                    type:
+                      - string
+                      - boolean
+                      - number
+                required:
+                  - fieldName
+                  - operator
+                  - value
+              - type: object
+                properties:
+                  fieldName:
+                    type: string
+                  operator:
+                    type: string
+                    enum:
+                      - Contains
+                      - NotContains
+                  value:
+                    type: string
+                required:
+                  - fieldName
+                  - operator
+                  - value
+      required:
+        - match
+        - rules
+    FieldLocalizations:
+      type: object
+      propertyNames:
+        $ref: "#/$defs/Locale"
+      additionalProperties:
+        type: object
+        properties:
+          label:
+            type: string
+          help:
+            type: string
+        required:
+          - label
+    GroupOptions:
+      type: array
+      items:
+        type: object
+        properties:
+          value:
+            type: string
+            pattern: ^[a-z][a-z0-9_]{0,63}$
+          class:
+            type: string
+            description: Added to the container element’s class attribute.
+          localizations:
+            type: object
+            propertyNames:
+              $ref: "#/$defs/Locale"
+            additionalProperties:
+              type: object
+              properties:
+                label:
+                  type: string
+                  description: Accessible name and label in form entries.
+                content:
+                  type: array
+                  description: Replaces the visible label in this locale.
+                  items:
+                    oneOf:
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: HTML
+                          html:
+                            type: string
+                            description: Arbitrary HTML rendered verbatim in the page body.
+                        required:
+                          - kind
+                          - html
+                      - type: object
+                        properties:
+                          kind:
+                            type: string
+                            const: Icon
+                          id:
+                            type: string
+                            description: Sets the container element’s `id` attribute. Must be unique within the page.
+                          class:
+                            type: string
+                            description: Added to the container element’s class attribute.
+                          icon:
+                            type: string
+                          size:
+                            type: number
+                            description: Width and height in pixels.
+                            enum:
+                              - 24
+                              - 32
+                              - 48
+                              - 64
+                              - 96
+                        required:
+                          - kind
+                          - icon
+                          - size
+              required:
+                - label
+        required:
+          - value
+          - localizations
+
+Asset:
+  type: object
+  properties:
+    assetId:
+      type: string
+      readOnly: true
+    alt:
+      type: object
+      propertyNames:
+        $ref: "#/$defs/Locale"
+      additionalProperties:
+        type: string
+    archived:
+      type: boolean
+    fileName:
+      type: string
+      readOnly: true
+    mimeType:
+      type: string
+      readOnly: true
+    byteSize:
+      type: integer
+      readOnly: true
+    width:
+      anyOf:
+        - type: integer
+        - type: "null"
+      readOnly: true
+    height:
+      anyOf:
+        - type: integer
+        - type: "null"
+      readOnly: true
+    url:
+      type: string
+      description: The public URL of the file.
+      readOnly: true
+    versionId:
+      type: string
+      description: Immutable ID of this version.
+      readOnly: true
+    createdAt:
+      type: string
+      description: When this version was saved.
+      readOnly: true
+    isPublished:
+      type: boolean
+      description: Whether this version is currently published.
+      readOnly: true
+  required:
+    - alt
+    - archived
+    - assetId
+    - versionId
+    - createdAt
+    - isPublished
+    - fileName
+    - mimeType
+    - byteSize
+    - width
+    - height
+    - url
+  $defs:
+    Locale:
+      type: string
+      description: A locale from SiteSettings locales.
+
+FormSubmissionAction:
+  type: object
+  properties:
+    formSubmissionActionId:
+      type: string
+      readOnly: true
+    archived:
+      type: boolean
+    condition:
+      $ref: "#/$defs/FormCondition"
+    config:
+      oneOf:
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Email
+              readOnly: true
+            emailAddress:
+              type: string
+              format: email
+            emailToName:
+              type: string
+              maxLength: 200
+            emailSubject:
+              type: string
+          required:
+            - kind
+            - emailAddress
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Webhook
+              readOnly: true
+            webhookUrl:
+              type: string
+              format: uri
+          required:
+            - webhookUrl
+            - kind
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: AgencyZoom
+              readOnly: true
+            webhookUrl:
+              type: string
+              format: uri
+            fieldMapping:
+              type: object
+              description: All submitted fields are included in generated notes, appended to any mapped notes.
+              properties:
+                name:
+                  anyOf:
+                    - type: object
+                      properties:
+                        fullName:
+                          type: string
+                      required:
+                        - fullName
+                    - type: object
+                      properties:
+                        firstName:
+                          type: string
+                        lastName:
+                          type: string
+                      required:
+                        - firstName
+                        - lastName
+                businessname:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+                otherEmail:
+                  type: string
+                otherPhone:
+                  type: string
+                notes:
+                  type: string
+                birthday:
+                  type: string
+                  description: Source field containing a YYYY-MM-DD date.
+                streetAddress:
+                  type: string
+                streetAddressLine2:
+                  type: string
+                city:
+                  type: string
+                state:
+                  type: string
+                country:
+                  type: string
+                zip:
+                  type: string
+                maritalStatus:
+                  type: string
+                propertyZip:
+                  type: string
+                propertyCity:
+                  type: string
+                propertyState:
+                  type: string
+                propertyCountry:
+                  type: string
+                propertyAddress1:
+                  type: string
+                propertyAddress2:
+                  type: string
+              required:
+                - name
+          required:
+            - webhookUrl
+            - fieldMapping
+            - kind
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: AgencyMvp
+              readOnly: true
+            organizationId:
+              type: string
+              description: Required before publication and delivery.
+              maxLength: 200
+            fieldMapping:
+              type: object
+              description: All submitted fields are included in generated lead notes. The API token is configured on the Wirechunk worker.
+              properties:
+                name:
+                  anyOf:
+                    - type: object
+                      properties:
+                        fullName:
+                          type: string
+                      required:
+                        - fullName
+                    - type: object
+                      properties:
+                        firstName:
+                          type: string
+                        lastName:
+                          type: string
+                      required:
+                        - firstName
+                        - lastName
+                street1:
+                  type: string
+                city:
+                  type: string
+                state:
+                  type: string
+                postal_code:
+                  type: string
+                preferred_callback:
+                  type: string
+                gender:
+                  type: string
+                birth_date:
+                  type: string
+                email:
+                  type: string
+                phone_number:
+                  type: string
+                mobile_number:
+                  type: string
+                has_sms_consent:
+                  type: string
+                occupation:
+                  type: string
+              required:
+                - name
+          required:
+            - fieldMapping
+            - kind
+        - type: object
+          description: To add or update your HighLevel token, go to Forms in Wirechunk, open your form, and enter the token in the Submission actions section.
+          properties:
+            kind:
+              type: string
+              const: HighLevel
+              readOnly: true
+            locationId:
+              type: string
+              description: Required before publication and delivery.
+              maxLength: 200
+            fieldMapping:
+              type: object
+              description: All submitted fields are included in a separate contact note.
+              properties:
+                name:
+                  anyOf:
+                    - type: object
+                      properties:
+                        fullName:
+                          type: string
+                      required:
+                        - fullName
+                    - type: object
+                      properties:
+                        firstName:
+                          type: string
+                        lastName:
+                          type: string
+                      required:
+                        - firstName
+                        - lastName
+                email:
+                  type: string
+                phone:
+                  type: string
+                dateOfBirth:
+                  type: string
+                  description: Source field containing a YYYY-MM-DD date.
+                address1:
+                  type: string
+                city:
+                  type: string
+                state:
+                  type: string
+                postalCode:
+                  type: string
+                country:
+                  type: string
+                  description: Source field containing a two-letter country code.
+              required:
+                - name
+                - phone
+          required:
+            - fieldMapping
+            - kind
+        - type: object
+          properties:
+            kind:
+              type: string
+              const: Ricochet360
+              readOnly: true
+            webhookUrl:
+              type: string
+              format: uri
+            fieldMapping:
+              type: object
+              description: Every unmapped submitted field is forwarded unchanged under its original form field name. Do not add mappings for email, ZIP, or other fields; Ricochet maps those incoming fields after receiving a test lead. Wirechunk also adds Lead_Origination_Date and Wirechunk_Form_Entry_ID.
+              properties:
+                name:
+                  anyOf:
+                    - type: object
+                      properties:
+                        fullName:
+                          type: string
+                      required:
+                        - fullName
+                    - type: object
+                      properties:
+                        firstName:
+                          type: string
+                        lastName:
+                          type: string
+                      required:
+                        - firstName
+                        - lastName
+                phone:
+                  type: string
+              required:
+                - name
+                - phone
+          required:
+            - webhookUrl
+            - fieldMapping
+            - kind
+    enabled:
+      type: boolean
+    formId:
+      type: string
+      readOnly: true
+    versionId:
+      type: string
+      description: Immutable ID of this version.
+      readOnly: true
+    createdAt:
+      type: string
+      description: When this version was saved.
+      readOnly: true
+    isPublished:
+      type: boolean
+      description: Whether this version is currently published.
+      readOnly: true
+  required:
+    - enabled
+    - config
+    - archived
+    - formSubmissionActionId
+    - formId
+    - versionId
+    - createdAt
+    - isPublished
+  $defs:
+    FormCondition:
+      type: object
+      description: Comparisons are exact and case-sensitive. Choice comparisons use option values.
+      properties:
+        match:
+          type: string
+          enum:
+            - All
+            - Any
+        rules:
+          type: array
+          items:
+            oneOf:
+              - type: object
+                properties:
+                  fieldName:
+                    type: string
+                  operator:
+                    type: string
+                    enum:
+                      - Equals
+                      - NotEquals
+                  value:
+                    type:
+                      - string
+                      - boolean
+                      - number
+                required:
+                  - fieldName
+                  - operator
+                  - value
+              - type: object
+                properties:
+                  fieldName:
+                    type: string
+                  operator:
+                    type: string
+                    enum:
+                      - Contains
+                      - NotContains
+                  value:
+                    type: string
+                required:
+                  - fieldName
+                  - operator
+                  - value
+      required:
+        - match
+        - rules

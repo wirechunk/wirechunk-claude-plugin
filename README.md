@@ -14,23 +14,9 @@ Wirechunk hosts your website. You can use your own domain, connect analytics too
 
 To help AI agents find and read your content, Wirechunk automatically provides an `llms.txt` directory, Markdown versions of your pages, and Schema.org structured data. Built-in MCP and WebMCP tools let agents search your site and submit inquiries.
 
-## Install
-
-In Claude Code, run:
-
-```
-/plugin install wirechunk --marketplace wirechunk/wirechunk-claude-plugin
-```
-
-Or from your shell:
-
-```bash
-claude plugin install wirechunk --marketplace wirechunk/wirechunk-claude-plugin
-```
-
 ## Get started
 
-After installing, run `/mcp` in Claude Code and authenticate the `wirechunk` server to connect your Wirechunk account. Wirechunk requires an account: [sign in](https://app.wirechunk.com/sign-in) or [create an account](https://app.wirechunk.com/sign-up).
+Wirechunk requires an account. You can [sign in](https://app.wirechunk.com/sign-in) or [sign up](https://app.wirechunk.com/sign-up).
 
 Try asking:
 
