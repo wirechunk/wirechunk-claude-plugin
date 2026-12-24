@@ -200,16 +200,6 @@ SiteSettings:
           - information
           - columns
           - links
-    footerStyle:
-      type: object
-      properties:
-        container:
-          type: object
-          properties:
-            color:
-              type: string
-            backgroundColor:
-              type: string
     headStartCode:
       type: string
       description: HTML at the start of head.
@@ -331,30 +321,6 @@ SiteSettings:
               - target
         required:
           - navigation
-    headerLogoSize:
-      type: string
-      enum:
-        - Small
-        - Medium
-        - Large
-        - XLarge
-    headerStyle:
-      type: object
-      properties:
-        container:
-          type: object
-          properties:
-            color:
-              type: string
-            backgroundColor:
-              type: string
-        ctaButton:
-          type: object
-          properties:
-            color:
-              type: string
-            backgroundColor:
-              type: string
     indexNowKey:
       type: string
     locales:
@@ -583,7 +549,6 @@ SiteSettings:
     - baseLocale
     - locales
     - logo
-    - headerLogoSize
     - favicon
     - header
     - footer
@@ -765,12 +730,6 @@ Page:
                           size:
                             type: number
                             description: Width and height in pixels.
-                            enum:
-                              - 24
-                              - 32
-                              - 48
-                              - 64
-                              - 96
                         required:
                           - kind
                           - icon
@@ -791,34 +750,6 @@ Page:
                         required:
                           - kind
                           - formId
-                      - type: object
-                        properties:
-                          kind:
-                            type: string
-                            const: ReviewForm
-                          id:
-                            type: string
-                            description: Sets the container element’s `id` attribute. Must be unique within the page.
-                          class:
-                            type: string
-                            description: Added to the container element’s class attribute.
-                          googleReviewUrl:
-                            type: string
-                            description: URL for leaving a Google review. Use https://search.google.com/local/writereview?placeid=PLACE_ID, replacing PLACE_ID with the business’s Google Place ID.
-                            format: uri
-                          googleReviewMinimumStars:
-                            type: number
-                            description: Minimum stars to show the Google review link, inclusive.
-                            enum:
-                              - 1
-                              - 2
-                              - 3
-                              - 4
-                              - 5
-                        required:
-                          - kind
-                          - googleReviewUrl
-                          - googleReviewMinimumStars
                       - type: object
                         properties:
                           kind:
@@ -933,7 +864,7 @@ Page:
       description: Required for posts and not allowed for pages. A collection from SiteSettings postCollections.
     customCss:
       type: string
-      description: Free-form CSS for the page, rendered in a style element at the end of head.
+      description: CSS without <style> tags, rendered in <head> after site head code.
     image:
       description: Optional for posts and not allowed for pages.
       oneOf:
@@ -1974,12 +1905,6 @@ Form:
                           size:
                             type: number
                             description: Width and height in pixels.
-                            enum:
-                              - 24
-                              - 32
-                              - 48
-                              - 64
-                              - 96
                         required:
                           - kind
                           - icon

@@ -21,8 +21,6 @@ Use `get_site` for site metadata and current/pending domain details.
 
 Use `get_site_settings` for site-wide configuration, including the header and footer.
 
-Header and footer have language-specific versions. Style the header/footer with `headerStyle`/`footerStyle` if needed. Header container colors also apply to the mobile menu and opening button. The CTA uses its own style target in both desktop and mobile navigation.
-
 Settings `headStartCode`, `bodyStartCode`, and `bodyEndCode` accept HTML that is rendered in previews and published pages. Use their `publishedOnly` counterparts for analytics snippets and any code that must not run in preview. Published-only code follows shared code at each placement.
 
 A site’s base locale is its default language, saved as `baseLocale` in settings. Each settings `locales` entry has a `locale` and a `slug`, and the `slug` is that language’s URL prefix.
@@ -46,13 +44,12 @@ For posts, use one section with one column containing a single Markdown componen
 ## Body components
 
 - **Markdown:** Displays formatted text.
-- **HTML:** Renders HTML verbatim, with optional Markdown content for the Markdown version of the page. Use only for exceptional cases where existing components cannot meet a requirement. Do not use it as a shortcut, to recreate supported components, or to bypass Wirechunk’s intentional constraints. Without `markdown`, the component is omitted from the Markdown version.
+- **HTML:** Renders HTML verbatim, with optional Markdown content for the Markdown version of the page. Without `markdown`, the component is omitted from the Markdown version.
 - **Image:** Displays an image with an optional caption.
 - **Icon:** Displays a decorative icon. Icons are hidden from screen readers, so keep any information they suggest in nearby text. Find icon names with `search_icons`.
-- **Buttons:** Displays one or two calls to action with Primary, Soft, Ghost, or Custom variants. Use it for prominent actions instead of plain Markdown links.
+- **Buttons:** Displays one or two calls to action with Primary, Soft, Ghost, or Custom variants.
 - **Form:** Embeds a form by ID.
 - **PostList:** Shows posts in the page’s language and paginates automatically. A page supports one PostList component.
-- **ReviewForm:** Invites visitors to leave a Google review when their selected star rating meets the configured minimum.
 
 ## Composition
 
@@ -60,7 +57,7 @@ Use the business’s audience, main offerings, visitor action, and existing bran
 
 Give the home page a clear visual hierarchy: a concise, specific headline, short supporting copy, a prominent next action, and relevant photography. Balance text with images and use distinct section treatments, such as a brand-colored hero, a light service overview, image-and-text sections, and a contrasting final CTA. Choose treatments that fit the business rather than repeating the same layout on every page. Avoid long uninterrupted stretches of text or identical white sections.
 
-Use native sections, columns, Image, Icon, Buttons, and Form components. Use actual Buttons components for important calls to action, rather than plain Markdown links. Keep the header’s main CTA consistent with the visitor goal and give service pages their own relevant next action. A prominent phone link can complement a quote button. Use icons to support short benefits or service summaries, not to replace photography.
+Use native sections, columns, Image, Icon, Buttons, and Form components. Use Buttons components for important calls to action, rather than plain Markdown links. Keep the header’s main CTA consistent with the visitor goal and give service pages their own relevant next action. A prominent phone link can complement a quote button. Use icons to support short benefits or service summaries, not to replace photography.
 
 Choose images and copy together. A two-column hero can pair copy and photography, with the form in the next section; alternatively, place copy and an image in one column and the form in the other. Use consistent image dimensions across related service cards. Avoid oversized images that overwhelm the content, tiny logos, awkward crops, and unnecessary empty space.
 
@@ -90,30 +87,36 @@ Source images from free commercial-use stock libraries, such as Unsplash or Pexe
 
 Import selected web images with `import_asset` using the actual image file URL, then reference the returned asset ID in the site. Import appropriate user-owned images from an existing website too. Do not hotlink remote images, invent image URLs, or assume an image is suitable without inspecting it. Confirm imported images load in the preview. If a source fails, try another source. If you cannot find usable images, tell the user.
 
-## Styling
+## Header and footer structure
 
-### Wirechunk defaults
+```text
+.site-header
+  .logo
+    .logo-light
+  .desktop-nav
+    a
+    .header-dropdown
+  .button.header-cta
+  .menu-trigger
+  .site-mobile-menu
+    nav
 
-- The site uses a system sans-serif font, a 16px body size, and a 1.65 line height. Headings have responsive sizes: H1 grows from 2rem to 3rem and H2 from 1.5rem to 2rem.
-- Page sections have 3rem of top and bottom padding. Post sections use 1rem. Horizontal gutters and alignment to a centered 1184px frame are automatic.
-- Sections support one to four columns. They stack into one column on small screens and become equal-width columns above 720px. Section gaps are 1.5rem on small screens and 3rem on larger screens. Columns stack components with a 1.5rem gap.
-- Images preserve their natural proportions and fit within their container. Header logos use `object-fit: contain` in a 4:1 box.
-- Buttons have padding, rounded corners, and bold text.
-- Forms have labeled, full-width inputs and spacing between fields.
-- Header navigation becomes a mobile menu at smaller widths; the desktop header CTA appears in that menu.
-- The page background and text use `--neutral-1` and `--neutral-12`. Buttons use `--primary-9` and `--primary-contrast`.
+.site-footer
+  .footer-main
+    .footer-about
+    .footer-nav
+  .footer-bottom
+    .footer-socials
+    .footer-right
+```
 
-### Custom CSS
-
-Pages and posts accept `customCss`, a free-form stylesheet rendered at the end of the document head, after built-in styles and head code. Supply CSS without `<style>` tags.
-
-### Classes
+## Classes
 
 Sections, columns, every non-HTML component, individual buttons, and form fields and Markdown items accept an optional space-separated `class` string. Classes are added to the container element without replacing built-in classes.
 
 A radio or checkbox group option’s `class` applies to its outermost element. The inner `.option-content` element contains the displayed label or custom content.
 
-### Colors
+## Colors
 
 Site settings contain `primaryColorPalette`, `secondaryColorPalette`, and `neutralColorPreset`. Each palette has a HEX `base`, 12 ordered `steps`, and a `contrast` color intended for step 9. Step 9 is the main solid-fill color. Use `generate_color_scale` to explore a base without saving and `set_site_color_palette` to generate and save a complete palette. Both return six-digit HEX colors. Saving replaces any edited steps; individual saved values can also be edited with ordinary editing tools.
 
@@ -132,6 +135,6 @@ Small text, link, or metadata edits generally do not need browser inspection.
 
 ## Preview
 
-For the user to review the draft, use `create_site_preview` with `siteId` and `path: "/"`, or another page path to preview that page. Share the returned `url` as a Markdown link. The requested path sets the starting page; the user can browse the entire draft of the site and see all saved edits. Editing the draft does not invalidate the preview link. The link expires 12 hours after it is created.
+For the user to review the draft, use `create_site_preview` with `siteId`. Specify the starting page using either `path` or `pageId`, setting the other to `null`. If both are `null`, the preview starts at `/`. Share the returned `url` as a Markdown link. The user can browse the entire draft of the site and see all saved edits. Editing the draft does not invalidate the preview link. The link expires 12 hours after it is created.
 
 Form submission is intentionally disabled in the draft preview.

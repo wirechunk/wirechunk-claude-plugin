@@ -38,7 +38,7 @@ Explain the business’s main offerings with details relevant to its customers. 
 
 Plan to build a complete site with settings, pages, forms, and relevant structured data.
 
-Before starting to build the site, activate `edit-site` for editing, layout, and imagery guidance.
+Before starting to build the site, use the `edit-site` skill for editing, layout, and imagery guidance.
 
 To upload a file, use `create_asset_upload_url` with `siteId` and `fileName`. Send the file bytes by HTTP PUT to the returned URL. The PUT response contains the new asset’s ID and public URL.
 
@@ -47,8 +47,6 @@ After building the first draft, save a few substantive paragraphs in the site se
 Before declaring the draft complete, examine the saved pages, posts, forms, and site settings against the planned scope. Check that all planned pages and articles have substantive finished content, supplied branding and appropriate photography are incorporated, and titles, descriptions, and relevant structured data are populated. Check navigation, internal links, social profiles, contact paths, form fields, and submission destinations. Validate the draft and fix errors. Keep content useful and coherent; fill optional fields when they add value.
 
 Inspect the rendered preview on desktop and mobile following the `edit-site` skill, and fix visual problems before handing it over.
-
-For the user to review the draft, use `create_site_preview` with `siteId` and `path: "/"`, or another page path to preview that page. Share the returned `url` as a Markdown link. The requested path sets the starting page; the user can browse the entire draft of the site and see all saved edits. The link remains valid while you edit the site’s draft and expires 12 hours after creation.
 
 End the first-draft response by inviting the user to request improvements through the chat, such as editing text, adding photos, or updating pages and forms, and tell them they can ask you to publish when ready.
 
